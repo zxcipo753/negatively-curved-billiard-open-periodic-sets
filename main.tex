@@ -52,11 +52,16 @@ Ivrii's two-term spectral asymptotics \cite{Ivrii}. For Euclidean domains
 the assertion that this hypothesis always holds is known as Ivrii's
 conjecture. We consider the following Riemannian analogue: does the same
 conclusion hold for compact real-analytic surfaces with analytic boundary
-and strictly negative Gaussian curvature? No convexity or nontrapping
-assumption is imposed. In the hyperbolic plane, Blumen, Kim, Nance and
-Zharnitsky \cite{BKNZ} proved the measure-zero assertion for period three.
-Here even this period occurs on an open set when the curvature is allowed
-to vary. Here and throughout, a period counts reflections.
+and strictly negative Gaussian curvature? We impose no convexity or
+nontrapping assumption. A period counts reflections.
+
+For billiards in the hyperbolic plane, Blumen, Kim, Nance and Zharnitsky
+\cite{BKNZ} proved the measure-zero assertion for period three. Here period
+three occurs on an open set, but curvature is not the only difference.
+For odd $q$ each loop in our family lifts in a double cover to a path
+joining a point to its distinct half-turn image (Section~\ref{sec:odd}).
+It is therefore noncontractible in the table. We draw no conclusion about
+contractible billiard triangles or billiards on constant-curvature quotients.
 
 \begin{theorem}\label{thm:main}
 For each integer $q\ge 2$ there is a compact connected real-analytic
@@ -88,6 +93,7 @@ finite, interior except at their endpoints, and transverse there. Put
   \mathcal P_j=\{w\in\mathcal D_j:B^jw=w\}.
 \]
 The least period of $w$ is the smallest positive $j$ with $w\in\mathcal P_j$.
+Thus $\mathcal P_2$ includes any fixed points of $B$ itself.
 The measure condition is $\mu(\bigcup_{j\ge1}\mathcal P_j)=0$ for canonical
 area $\mu$ on $\Sigma$. Theorem~\ref{thm:main} disproves this assertion in
 the stated Riemannian class, not the Euclidean conjecture or a spectral
@@ -110,12 +116,18 @@ terms cancel because reflection preserves tangential momentum. Exterior
 differentiation proves area preservation. In particular, a connected open
 family fixed by $B^j$ has constant length.
 
-Flowing a transverse open set for a short interval of time gives an open
-set of positive Liouville volume in the unit cotangent bundle. In these
-coordinates the volume is $d\mu\,dt$: the unit-speed flow preserves the
-restriction of the tautological form, which evaluates to one on its
-generator and restricts to $\alpha$ on the section. A first tangency after
-finitely many regular hits contributes no section area. Indeed the tangent
+In any nonempty open subset of $\mathcal D_1$ choose a nonempty open
+patch $A$ with compact closure in a first-hit chart. Since $\ell_1$ is
+continuous and positive there, we may flow $A$ for
+$0<t<\varepsilon<\inf_A\ell_1$. This gives an open set in the unit
+cotangent bundle: tracing back to the first boundary hit recovers the
+section point and time smoothly. Its Liouville volume is
+$\varepsilon\mu(A)>0$. Indeed the volume element is $d\mu\,dt$ since the
+unit-speed flow preserves the restriction of the tautological form, which
+evaluates to one on its generator and restricts to $\alpha$ on the section.
+
+A first tangency after finitely many regular hits contributes no section
+area. Indeed the tangent
 unit data at the boundary are one-dimensional. Flow them backwards in a
 local extension of the metric, solving for the preceding transverse hit by
 the implicit function theorem, and then undo the preceding regular
@@ -130,16 +142,19 @@ section. This distinction matters here: even on the same wall we will
 find periodic and aperiodic states, all of whose hits are transverse.
 
 \subsection*{Construction}
-We use a Liouville metric, that is, a conformal factor which separates
-additively in two coordinates. For integrable billiards of Liouville type
-see Popov and Topalov \cite{PT}. Here we require separation only along
-trajectories that hit no boundary other than two designated walls. Between them the
-vertical coordinate crosses monotonically while the horizontal coordinate
-oscillates. We prescribe the ratio of their times, then remove an analytic
-disk to control curvature without changing these trajectories. The basic
-period is even. A half-turn gives the odd periods, whereas for period two
-the relevant symmetry is a reflection. To make it act freely, we lift it
-to a double cover on which exactly one sheet change occurs in two flights.
+Popov and Topalov \cite{PT} study completely integrable Liouville billiards
+defined using a branched double cover. We also use a Liouville metric,
+whose conformal factor separates additively, but require the separated
+integral to survive reflection only at two designated walls. Separation
+alone does not fix the ratio of the two travel times. We use Abel inversion
+to prescribe the width of the horizontal well so that a half-oscillation
+takes exactly $k$ vertical crossings throughout an energy interval.
+Excising an analytic disk leaves the metric unchanged along the selected
+trajectories and gives a uniform negative curvature bound on the entire
+remaining table. The basic period is $2k$. Free isometric quotients halve
+it: a half-turn gives odd periods, while period two requires lifting a
+reflection to an unbranched double cover on which two flights change
+sheets exactly once.
 
 \section{A separated metric and an Abel identity}\label{sec:abel}
 
@@ -502,7 +517,7 @@ horizontal return is at $2kJ$, when the post-impact vertical state also
 returns. This proves least period $2k$ on the open annulus
 \eqref{eq:launch}.
 
-\subsection{Odd periods}
+\subsection{Odd periods}\label{sec:odd}
 Let $q=k\ge3$ be odd. The isometry
 $S(x,y)=(-x,-y)$ acts by $(\theta,u)\mapsto(-\theta,-u)$; it preserves
 \eqref{eq:obstacle} because the centered horizontal coordinate changes
@@ -636,16 +651,23 @@ crossing, at $x=-d_*$, with $\rho<y<b$ and nonzero transverse speed.
 \label{fig:slits}
 \end{figure}
 
-For the centered trajectory in Figure~\ref{fig:slits}, start in the
-interior at $x=y=0$ with both momenta positive. The phase starts at zero
-and reaches the top wall after $J/2$ within $\pi/1200$ of $\pi/4$, by the
-same mean-speed estimate. This places the top launch inside the stated
-window. Measured instead from the interior start, $x$ increases up to
-time $J$ and decreases back to zero at $2J$ by symmetry of the well;
-$y$ is positive on $(0,J)$ and negative on $(J,2J)$. These two graphs
-over $x$ enclose the positive disk by \eqref{eq:twomargin} and disk
-avoidance. Reflection gives the opposite lobe. It is the top-to-top
-itinerary of Lemma~\ref{lem:parity} that determines the sheet change.
+For the centered trajectory in Figure~\ref{fig:slits}, take $a=3\beta/8$
+in \eqref{eq:launch}. Measure $\tau$ here from $x=y=0$ with both
+momenta positive, half a flight before the figure's time zero. On the
+initial ascent while $0\le y\le\rho$, we have $\tau\le2\rho$ and
+$|x|\le 2a\rho<d_*-\rho$ since $p_y>1/2$ and $|p_x|\le a$. Above this
+band the height excludes both disks. Starting at phase zero, we reach
+the top at $J/2$ within $\pi/1200<1/128$ of phase $\pi/4$ by the same
+mean-speed estimate. Lemma~\ref{lem:parity} now applies.
+
+By symmetry of the well, $x$ increases up to time $J$ and decreases back
+to zero at $2J$; $y$ is positive on $(0,J)$ and negative on $(J,2J)$.
+At the next crossing of $y=0$ after departure, \eqref{eq:twomargin} gives
+$x(J)>3\beta/20>d_*+\rho$. Thus $(d_*,0)$ lies between the two axis
+intersections of the lobe, inside the region bounded by the two graphs
+over $x$. Since neither graph meets the closed disk, the whole disk lies
+inside. Reflection gives the opposite lobe. The sheet change follows
+from the top-to-top itinerary of Lemma~\ref{lem:parity} alone.
 
 \subsection{Covering charts and the free lift}
 Cut two copies of $N^\circ$, labelled $i\in\Z/2\Z$, along both slits.
@@ -697,8 +719,10 @@ area here as in the odd case.
 \subsection{Dependence on the period}
 The additional excisions only restrict the domain, and the covering and
 quotient maps are local isometries. Thus Proposition~\ref{prop:curv}
-applies to every example, and a nontrivial interval of the column in
-\eqref{eq:column} survives in each. Since $k=q/2$ for even $q\ge4$ and
+applies to every example. At $\theta=0$ the whole interval $U/2\le u\le U$
+survives since $Y(U/2)>\rho$. In particular, \eqref{eq:column} gives
+$K(0,Y(U/2))>K(0,Y(U))$ on the retained column.
+Since $k=q/2$ for even $q\ge4$ and
 $k=q$ for odd $q\ge3$, \eqref{eq:uniform} implies \eqref{eq:pinch}.
 The two halves used for odd $q$ and for $q=2$ are related by $S$ and
 $\widehat R$, respectively, justifying \eqref{eq:length} on the quotients.
@@ -788,10 +812,10 @@ in the following argument concerns the transverse displacement at a hit,
 not the curvature of the reflecting boundary.
 
 \begin{proposition}\label{prop:two}
-On an orientable smooth billiard surface, suppose each free segment of
-every regular two-periodic ray has no point conjugate to its starting
-point, including at the endpoint. Then $\mu(\mathcal P_2)=0$. In
-particular this holds if $K\le0$.
+On an orientable smooth billiard surface, suppose that for every
+$w\in\mathcal P_2$, on each of its two flights, no point after departure
+up to and including arrival is conjugate to the starting point of that
+flight. Then $\mu(\mathcal P_2)=0$. In particular this holds if $K\le0$.
 \end{proposition}
 
 \begin{proof}
@@ -813,7 +837,7 @@ Let $(r_1,p_1)$ be the next section state, $\nu_1=\sqrt{1-p_1^2}$.
 The incoming velocity is $v^-=p_1T_1-\nu_1 n_1$, so
 $\langle Qv^-,T_1\rangle=\nu_1$. Differentiating the arrival point
 at the variable hitting time adds only a multiple of $v^-$, with zero
-normal projection. Hence the upper-right entry of the one-flight
+component along $Qv^-$. Hence the upper-right entry of the one-flight
 derivative is
 \[
  \frac{\partial r_1}{\partial p}=-\frac{f(l)}{\nu\nu_1}<0 .
@@ -821,8 +845,8 @@ derivative is
 The same sign holds on the second leg in these consistently oriented
 coordinates. Both derivatives have determinant one by
 \eqref{eq:variation}. If $D(B^2)$ were the identity at a fixed state,
-the second derivative matrix would be the inverse of the first and its
-upper-right entry would have the opposite sign. Thus $D(B^2)-I\ne0$
+the derivative of the second flight would be the inverse of that of the
+first, with upper-right entry of opposite sign. Thus $D(B^2)-I\ne0$
 at each fixed state. Some component of $B^2-\mathrm{id}$ in local
 coordinates has nonzero differential there, so the fixed set lies locally
 in a smooth curve. A countable cover proves the assertion.
