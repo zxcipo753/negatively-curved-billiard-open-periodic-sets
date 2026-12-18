@@ -1,0 +1,26 @@
+{
+  "title": "Open sets of periodic billiard trajectories on negatively curved surfaces",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-19",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "<p>For each integer q ≥ 3 we construct a compact orientable real-analytic surface with analytic boundary and nonconstant negative Gaussian curvature on which an open set of billiard states has least period q. The bound sup |K + 1| &lt; 14/q² gives arbitrarily tight pinching as q grows, with a surface depending on q. A nonorientable example realizes least period two. We prove that on orientable surfaces with nonpositive curvature the regular two-periodic set has measure zero.</p><p>The construction synchronizes two separated geodesic motions by an Abel identity. The examples admit a positive-measure set of aperiodic states and no nonzero local Killing field. The proof is independent of the accompanying Python verifier.</p>",
+  "keywords": [
+    "Riemannian billiards",
+    "Ivrii conjecture",
+    "negative curvature",
+    "periodic trajectories",
+    "Liouville metrics",
+    "Abel integral"
+  ]
+}

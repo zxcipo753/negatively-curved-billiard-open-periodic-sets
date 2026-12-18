@@ -1,0 +1,851 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=155mm,height=236mm,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Open sets of periodic billiard trajectories on negatively curved surfaces},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfsubject={Riemannian billiards and the Ivrii measure condition}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\artanh}{artanh}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\title{Open sets of periodic billiard trajectories\\on negatively curved surfaces}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
+\date{December 19, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each integer $q\ge 3$ we construct a compact orientable real-analytic
+surface with analytic boundary and nonconstant negative Gaussian curvature
+on which a nonempty open set of billiard states has least period $q$.
+We obtain ${\sup|K+1|<14/q^2}$. We also realize least
+period two on a nonorientable surface and prove the corresponding obstruction
+on orientable surfaces. Thus strict negative curvature does not imply the
+Riemannian analogue of Ivrii's measure-zero conjecture. The construction
+prescribes the width of a potential well by an Abel integral so that a
+horizontal half-oscillation takes exactly an integer number of wall crossings
+at every energy in an interval. The examples also have a positive-measure
+set of aperiodic states and no nonzero local Killing field.
+\end{abstract}
+
+\section{The measure condition and the examples}\label{sec:theorem}
+
+The hypothesis that periodic billiard trajectories have measure zero enters
+Ivrii's two-term spectral asymptotics \cite{Ivrii}. For Euclidean domains
+the assertion that this hypothesis always holds is known as Ivrii's
+conjecture. We consider the following Riemannian analogue: does the same
+conclusion hold for compact real-analytic surfaces with analytic boundary
+and strictly negative Gaussian curvature? No convexity or nontrapping
+assumption is imposed. In the hyperbolic plane, Blumen, Kim, Nance and
+Zharnitsky \cite{BKNZ} proved the measure-zero assertion for period three.
+Here even this period occurs on an open set when the curvature is allowed
+to vary. Here and throughout, a period counts reflections.
+
+\begin{theorem}\label{thm:main}
+For each integer $q\ge 2$ there is a compact connected real-analytic
+Riemannian surface $M_q$ with analytic boundary and nonconstant curvature
+$K<0$ on which a nonempty open set of post-reflection states gives regular
+trajectories of least period $q$ and common length. For $q\ge3$ the surface
+is orientable and satisfies
+\begin{equation}\label{eq:pinch}
+  \sup_{M_q}|K+1|<\frac{14}{q^2}.
+\end{equation}
+For $q=2$ the surface is nonorientable. In all cases the aperiodic states
+have positive section area and no nonempty connected open subset of the
+interior admits a nonzero Killing field.
+\end{theorem}
+
+In particular, for each $\varepsilon>0$ and \emph{every sufficiently large}
+$q$ one can arrange $\sup|K+1|<\varepsilon$. The table depends on $q$.
+This is not a claim of arbitrary pinching for a fixed period.
+
+\subsection*{Section and flow}
+
+For a surface $M$ write $\Sigma=B^*\partial M$ for the open unit coball
+bundle, identified by tangential restriction with inward unit covectors
+immediately after reflection. The billiard map $B$ follows the unit-speed
+geodesic to its first subsequent boundary hit and reflects it specularly.
+Let $\mathcal D_j$ consist of states for which the first $j$ flights are
+finite, interior except at their endpoints, and transverse there. Put
+\[
+  \mathcal P_j=\{w\in\mathcal D_j:B^jw=w\}.
+\]
+The least period of $w$ is the smallest positive $j$ with $w\in\mathcal P_j$.
+The measure condition is $\mu(\bigcup_{j\ge1}\mathcal P_j)=0$ for canonical
+area $\mu$ on $\Sigma$. Theorem~\ref{thm:main} disproves this assertion in
+the stated Riemannian class, not the Euclidean conjecture or a spectral
+remainder formula. In contrast, $\mu(\mathcal P_2)=0$ on every orientable
+surface with $K\le0$ (Proposition~\ref{prop:two}).
+
+In a boundary coordinate $r$ with conjugate momentum $p$, write
+$\alpha=p\,dr$, so $d\mu=|dr\wedge dp|$. Transversality and the implicit
+function theorem give a smooth first-hit time locally: a compact subarc
+away from the endpoints stays off the boundary, and near the endpoints
+the defining function has nonzero derivative. Thus $\mathcal D_j$ is open.
+If $\ell_j$ is the sum of the first $j$ flight lengths, then
+\begin{equation}\label{eq:variation}
+  d\ell_j=(B^j)^*\alpha-\alpha .
+\end{equation}
+Indeed, varying the length of a unit-speed geodesic gives the pairing of
+velocity with endpoint displacement at the end minus that at the start;
+the integral term vanishes by the geodesic equation. The intermediate
+terms cancel because reflection preserves tangential momentum. Exterior
+differentiation proves area preservation. In particular, a connected open
+family fixed by $B^j$ has constant length.
+
+Flowing a transverse open set for a short interval of time gives an open
+set of positive Liouville volume in the unit cotangent bundle. In these
+coordinates the volume is $d\mu\,dt$: the unit-speed flow preserves the
+restriction of the tautological form, which evaluates to one on its
+generator and restricts to $\alpha$ on the section. A first tangency after
+finitely many regular hits contributes no section area. Indeed the tangent
+unit data at the boundary are one-dimensional. Flow them backwards in a
+local extension of the metric, solving for the preceding transverse hit by
+the implicit function theorem, and then undo the preceding regular
+reflections and flights. Countably many such local charts and finite
+itineraries suffice, giving a countable union of smooth curve images.
+
+For analytic data the same first-hit argument, now using analytic
+dependence for the geodesic equation, makes $B^j$ analytic on
+$\mathcal D_j$. An open set of fixed states forces the identity on its
+connected component of $\mathcal D_j$, not necessarily on the whole wall
+section. This distinction matters here: even on the same wall we will
+find periodic and aperiodic states, all of whose hits are transverse.
+
+\subsection*{Construction}
+We use a Liouville metric, that is, a conformal factor which separates
+additively in two coordinates. For integrable billiards of Liouville type
+see Popov and Topalov \cite{PT}. Here we require separation only along
+trajectories that hit no boundary other than two designated walls. Between them the
+vertical coordinate crosses monotonically while the horizontal coordinate
+oscillates. We prescribe the ratio of their times, then remove an analytic
+disk to control curvature without changing these trajectories. The basic
+period is even. A half-turn gives the odd periods, whereas for period two
+the relevant symmetry is a reflection. To make it act freely, we lift it
+to a double cover on which exactly one sheet change occurs in two flights.
+
+\section{A separated metric and an Abel identity}\label{sec:abel}
+
+Fix an integer $k\ge 2$. Throughout the construction set
+\begin{equation}\label{eq:parameters}
+ U=2k^2,\qquad \delta=U^{-2},\qquad \lambda=1-\delta,
+ \qquad \beta=\frac{1}{8k}.
+\end{equation}
+In particular $U\ge4k\ge8$. On the cylinder
+$(\R/2\pi\Z)\times[-U,U]$ with coordinates $(\theta,u)$ define
+\begin{equation}\label{eq:vertical}
+ y=Y(u)=\int_0^u\frac{dv}{\sqrt{(1+v^2)(1+\lambda v^2)}},\qquad
+ b=Y(U),\qquad G(Y(u))=1+u^2.
+\end{equation}
+The odd function $Y$ has positive analytic derivative across the full
+closed interval. Its inverse is analytic on a neighborhood of $[-b,b]$,
+and $G$ is even. We call $y=\pm b$ the walls.
+
+For $-1\le z\le1$ put
+\begin{equation}\label{eq:profile}
+ d(z)=\sqrt{1-\lambda z^2},\qquad
+ F(z)=\frac{1-\frac{2}{\pi}\arctan\bigl(z/d(z)\bigr)}{d(z)}.
+\end{equation}
+Since $d\ge U^{-1}$ and the numerator is positive, $F$ is positive and
+analytic on a neighborhood of $[-1,1]$. On the positive branch we have
+\begin{equation}\label{eq:integralF}
+ F(z)=\frac{2}{\pi}\int_0^U
+ \frac{z\dd u}{(u^2+z^2)\sqrt{1+\lambda u^2}},\qquad 0<z\le 1.
+\end{equation}
+In fact $w=u/\sqrt{1+\lambda u^2}$ has upper endpoint $1$ since
+$1+\lambda U^2=U^2$. The integral before the factor $2/\pi$ becomes
+\[
+ \int_0^1\frac{z\dd w}{z^2+d(z)^2w^2}
+ =\frac{1}{d(z)}\arctan\frac{d(z)}{z}.
+\]
+For $z\le0$ we use \eqref{eq:profile}, not \eqref{eq:integralF}.
+
+Introduce the horizontal coordinate and potential by
+\begin{equation}\label{eq:horizontal}
+ x=X(\theta)=k\int_0^\theta F(\cos t)\dd t,\qquad
+ P=X(2\pi),\qquad V(X(\theta))=\sin^2\theta .
+\end{equation}
+The lift $X$ is odd, has positive derivative and satisfies
+$X(\theta+2\pi)=X(\theta)+P$. It defines an analytic circle coordinate
+modulo $P$, with $X(\pi)=P/2$. Thus $V$ is even and analytic across the
+seam. Write
+\begin{equation}\label{eq:metric}
+ D=G(y)-V(x)=u^2+\cos^2\theta,\qquad g=D(dx^2+dy^2).
+\end{equation}
+Equivalently,
+\[
+ g=(u^2+\cos^2\theta)\left(k^2 F(\cos\theta)^2\,d\theta^2+
+       \frac{du^2}{(1+u^2)(1+\lambda u^2)}\right).
+\]
+For now use this metric only on $D>0$. Its two degeneracies at
+$(\pi/2,0)$ and $(3\pi/2,0)$ in $(\theta,u)$ will be strictly inside
+the disk removed in Section~\ref{sec:curvature}.
+
+\subsection{The two motions}
+The geodesic Hamiltonian is $H=(p_x^2+p_y^2)/(2D)$. On $H=1/2$,
+Hamilton's equations in physical time $t$ give
+$\dot x=p_x/D$, $\dot y=p_y/D$ and $\dot p_i=D_i/(2D)$.
+With $d\tau=dt/D$ these become
+\begin{equation}\label{eq:system}
+ \frac{dx}{d\tau}=p_x,\qquad \frac{dp_x}{d\tau}=-\tfrac12 V'(x),
+ \qquad \frac{dy}{d\tau}=p_y,\qquad \frac{dp_y}{d\tau}=\tfrac12 G'(y).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:energy}
+ s=p_x^2+V(x)=G(y)-p_y^2
+\end{equation}
+is constant. The wall normals are $\pm D^{-1/2}\partial_y$, so reflection
+replaces $(p_x,p_y)$ by $(p_x,-p_y)$ and preserves $s$. We make no such
+assumption about any other boundary component.
+
+For $0<s<1$ consider the well containing $x=0$. Its turning points
+$x_\pm(s)=X(\pm\arcsin\sqrt s)$ are simple since
+$V'=\sin(2\theta)/(kF(\cos\theta))$ there is nonzero. The vertical
+momentum has constant sign during a flight and magnitude at least
+$\sqrt{1-s}$. With only the two walls present, the horizontal
+half-oscillation and one vertical crossing take the respective $\tau$-times
+\begin{equation}\label{eq:times}
+ I(s)=\int_{x_-(s)}^{x_+(s)}\frac{dx}{\sqrt{s-V(x)}},\qquad
+ J(s)=\int_{-b}^{b}\frac{dy}{\sqrt{G(y)-s}}.
+\end{equation}
+
+\begin{lemma}\label{lem:abel}
+For every $0<s<1$ one has $I(s)=kJ(s)$.
+\end{lemma}
+
+\begin{proof}
+Write $W(r)=x_+(r)-x_-(r)$. Changing variables on the two monotone
+branches gives
+\[
+ I(s)=\int_0^s\frac{W'(r)}{\sqrt{s-r}}\dd r.
+\]
+To see how the profile arises, integrate once more against the Abel
+kernel. Interchanging the two integrations and using
+$\int_v^r ((s-v)(r-s))^{-1/2}\dd s=\pi$ gives
+$\int_0^r I(s)(r-s)^{-1/2}\dd s=\pi W(r)$. Thus the desired identity
+prescribes the width
+\[
+ W(r)=\frac{2k}{\pi}\int_{-b}^b\artanh\sqrt{\frac{r}{G(y)}}\dd y,
+\]
+since $\int_0^r ((A-s)(r-s))^{-1/2}\dd s=2\artanh\sqrt{r/A}$ for $A>r$.
+
+Differentiate the inverse branches in \eqref{eq:horizontal}. Using
+\eqref{eq:integralF} and $\sqrt G\,dy=du/\sqrt{1+\lambda u^2}$, we find
+exactly the derivative of the prescribed width:
+\begin{equation}\label{eq:width}
+ W'(r)=\frac{kF(\sqrt{1-r})}{\sqrt r\sqrt{1-r}}
+      =\frac{k}{\pi\sqrt r}\int_{-b}^b\frac{\sqrt G}{G-r}\dd y .
+\end{equation}
+Substitute this into the formula for $I$. All integrands are nonnegative
+and $G-s\ge1-s>0$. For $A>s$, putting $r=s\sin^2 t$ and then $v=\tan t$
+gives
+\[
+ \int_0^s\frac{dr}{\sqrt{r(s-r)}(A-r)}
+ =2\int_0^\infty\frac{dv}{A+(A-s)v^2}
+ =\frac{\pi}{\sqrt A\sqrt{A-s}}.
+\]
+Taking $A=G(y)$ proves $I(s)=kJ(s)$ directly.
+\end{proof}
+
+The horizontal state traverses a simple oval once in time $2I$. The two
+monotone position arcs have opposite momenta and the velocity in phase
+space is nonzero at each turn. Thus there is no earlier return. The map
+$(x,p_x)\mapsto(-x,-p_x)$ commutes with this flow by evenness, squares to
+the identity and fixes no point of the oval. It acts by the half-period
+shift $I=kJ$. Starting on a wall, the horizontal state therefore first
+reaches its negative after $k$ flights and first returns after $2k$.
+The post-impact vertical state alternates between the two walls.
+
+\subsection{Length in physical time}\label{sec:length}
+On the unit shell $dt=p_x\,dx+p_y\,dy$ along each flight. A full cycle
+has length
+\[
+ \mathcal L(s)=2k\int_{-b}^{b}\sqrt{G-s}\dd y+
+       2\int_{x_-(s)}^{x_+(s)}\sqrt{s-V}\dd x.
+\]
+The moving endpoints have zero integrand and differentiation produces
+only integrable inverse square roots at the simple turns. Hence
+$\mathcal L'(s)=-kJ(s)+I(s)=0$. As $s\downarrow0$ the horizontal action
+vanishes, so $\mathcal L=2k\int_{-b}^b\sqrt G\dd y$. In the quotients
+below an isometry takes the first half-cycle onto the second. It follows
+that for the actual least period $q$ the common length is
+\begin{equation}\label{eq:length}
+ L_q=q\int_{-b}^{b}\sqrt G\dd y
+     =\frac{2q}{\sqrt\lambda}\arsinh(U\sqrt\lambda).
+\end{equation}
+No equality of individual flight lengths is needed.
+
+\section{The compact table and its curvature}\label{sec:curvature}
+
+\subsection{An analytic obstacle}
+Write $|\theta|_{S^1}=\dist(\theta,2\pi\Z)$. In the chart $0<\theta<2\pi$
+remove the open set
+\begin{equation}\label{eq:obstacle}
+ \left(\frac{\theta-\pi}{a_0}\right)^n+
+ \left(\frac{y}{b_0}\right)^n<1,\qquad
+ a_0=\pi-\beta,\quad b_0=Y(3U/4),\quad n=2m,\quad m=16U.
+\end{equation}
+Denote the closed remainder by $N_k$. The level curve in
+\eqref{eq:obstacle} is an embedded analytic circle: it is a radial graph
+about $(\pi,0)$ with nonvanishing level gradient, disjoint from the seam
+and both walls. Thus $N_k$ is a compact connected orientable surface with
+three analytic boundary circles. It contains the whole strip
+$|\theta|_{S^1}<\beta$ and both collars $|y|>b_0$.
+
+We claim that
+\begin{equation}\label{eq:regions}
+ N_k\subset \{ |\theta|_{S^1}<2\beta\}\ \cup\ \{|u|>U/2\}.
+\end{equation}
+Indeed, on the complementary closed rectangle the first absolute ratio
+in \eqref{eq:obstacle} is at most
+$(\pi-2\beta)/(\pi-\beta)\le1-1/(32k)$. Also $b_0\le\pi/(2\sqrt\lambda)<2$
+by \eqref{eq:vertical}, and
+\[
+ b_0-Y(U/2)\ge\frac{U/4}{1+9U^2/16}\ge\frac{1}{4U}.
+\]
+The second absolute ratio is therefore at most $1-1/(8U)$. Using
+$(1-r)^n\le(1+nr)^{-1}$ for $0\le r\le1$, we bound the sum by
+\[
+ \frac{32k}{32k+n}+\frac{8U}{8U+n}\le\frac25<1.
+\]
+Thus the closed rectangle, including both zeros of $D$, lies strictly
+inside the removed disk.
+
+\begin{proposition}\label{prop:curv}
+On all of $N_k$, including its boundary,
+\begin{equation}\label{eq:uniform}
+ D\ge\frac{63}{64},\qquad |K+1|<\frac{7}{2k^2}\le\frac78.
+\end{equation}
+The metric extends analytically and positively across each boundary
+component, and $K$ varies along the central column $x=0$.
+\end{proposition}
+
+\begin{proof}
+We first bound the horizontal derivatives, then exploit a cancellation
+in the curvature before estimating it separately on the two regions in
+\eqref{eq:regions}.
+
+\smallskip\noindent\emph{Horizontal derivatives.}
+For $z>0$, differentiating \eqref{eq:integralF} and integrating by parts
+using $\partial_z(z/(u^2+z^2))=-\partial_u(u/(u^2+z^2))$ gives
+\begin{equation}\label{eq:Fprime}
+ -\frac\pi2 F'(z)=\frac{1}{U^2+z^2}+\lambda\int_0^U
+ \frac{u^2\dd u}{(u^2+z^2)(1+\lambda u^2)^{3/2}}\le\delta+\lambda=1.
+\end{equation}
+Here $\int_0^U (1+\lambda u^2)^{-3/2}\dd u=1$. By continuity
+$-2/\pi\le F'\le0$ on $[0,1]$. Since $F(0)=1$ and $F\ge1$ on $[-1,0]$,
+\begin{equation}\label{eq:Fbounds}
+ \min_{[-1,1]}F=F(1)=\frac{2U}{\pi}\arctan(1/U),\qquad
+ \frac35<F(1)<\frac{2}{\pi}.
+\end{equation}
+The lower bound follows from $\arctan t\ge t-t^3/3$ and $U\ge8$.
+On $[-1,0]$ set $w=1-(2/\pi)\arctan(z/d(z))\ge1$. Directly from
+\eqref{eq:profile}, with $d=d(z)$,
+\[
+ \frac{F'}{F^3}=\frac{\lambda z}{w^2}-\frac{2d}{\pi(d^2+z^2)w^3},
+ \qquad \left|\frac{F'}{F^3}\right|<2,
+\]
+since $d^2+z^2\ge1$. It is this ratio, not $F'$ alone, that is needed
+near $z=-1$.
+
+With $z=\cos\theta$, differentiation by $(kF(z))^{-1}\partial_\theta$
+gives
+\begin{equation}\label{eq:Vderivatives}
+ V'=\frac{\sin(2\theta)}{kF(z)},\qquad
+ \frac{V''}{2}=\frac1{k^2}\left(
+ \frac{2z^2-1}{F(z)^2}+\frac{(1-z^2)zF'(z)}{F(z)^3}\right).
+\end{equation}
+The absolute value of the bracket is at most $3$ for $z\le0$, and at most
+$25/9+(2/3)(5/3)^3<6$ for $z\ge0$. Thus globally
+\begin{equation}\label{eq:globalV}
+ |V'|^2\le\frac{25}{9k^2}\min\{1,4V\},\qquad
+ \frac{|V''|}{2}\le\frac{6}{k^2}.
+\end{equation}
+
+\smallskip\noindent\emph{Curvature identity.}
+For the conformal factor $D=e^{2f}$ the orthonormal coframe
+$e^f dx,e^f dy$ has connection form $f_y\,dx-f_x\,dy$, whose exterior
+derivative is $-\Delta f\,dx\wedge dy$. Hence
+\begin{equation}\label{eq:curvature}
+ K=-\frac{1}{2D}\Delta\log D
+ =\frac{G'^2+V'^2-D(G''-V'')}{2D^3}.
+\end{equation}
+From \eqref{eq:vertical},
+\[
+ G'=2u\sqrt{(1+u^2)(1+\lambda u^2)},\qquad
+ G''=2+4(1+\lambda)u^2+6\lambda u^4,
+\]
+so $GG''-G'^2=2G(\lambda G^2+\delta)$. Expanding $\lambda D^3$ and
+cancelling the cubic term in $G$ gives
+\begin{equation}\label{eq:cancel}
+ \begin{split}
+ (K+\lambda)D^3={}&-\delta G+V\bigl[(-2+4\delta)G-\delta\bigr]
+        +3\lambda GV^2-\lambda V^3\\
+ &+\tfrac12 DV''+\tfrac12(V')^2 .
+ \end{split}
+\end{equation}
+
+\smallskip\noindent\emph{Central strip.}
+For $|\theta|_{S^1}<2\beta$ we have $V\le v=1/(16k^2)\le1/64$ and
+$D\ge(1-v)G$. The first term in the bracket of \eqref{eq:Vderivatives}
+lies in $[0,25/9]$, the second in $[-v(2/3)(5/3)^3,0]$. Thus
+$|V''|/2\le25/(9k^2)$. Using $3V^2+V^3\le V$ and
+$|(-2+4\delta)G-\delta|\le3G$ in \eqref{eq:cancel}, and $1\le G$,
+$D\le G$, we obtain
+\begin{equation}\label{eq:strip}
+ |K+1|\le B_s:=\delta+
+ \frac{\delta+4v+(25+50v)/(9k^2)}{(1-v)^3}.
+\end{equation}
+
+\smallskip\noindent\emph{Wall collars.}
+For $|u|>U/2$ we have $D\ge(U/2)^2\ge4k^2$ and $G/D\le2$.
+By \eqref{eq:globalV} the right side of \eqref{eq:cancel} has absolute
+value at most
+\[
+ G\left(\delta+3+3+1+\frac6{k^2}+\frac{25}{18k^2}\right)<10G.
+\]
+It follows that
+\begin{equation}\label{eq:collar}
+ |K+1|\le B_w:=\delta+20(2/U)^4.
+\end{equation}
+Since $k^2\delta\le1/16$, we have
+\[
+ k^2 B_s\le \frac1{16}+\left(\frac{64}{63}\right)^3
+ \left(\frac1{16}+\frac4{16}+\frac{25}{9}+\frac{50}{576}\right)<\frac72,
+ \qquad k^2 B_w\le\frac1{16}+\frac5{16}.
+\]
+Together with \eqref{eq:regions} these estimates prove \eqref{eq:uniform}.
+The lower bound on $D$ gives the asserted local extensions.
+
+Finally set $c=1/(kF(1))^2$. At $x=0$ we have $V=V'=0$ and $V''=2c$,
+whence
+\begin{equation}\label{eq:column}
+ K(0,y)=-\lambda+\frac{c-\delta}{G(y)^2},\qquad 0<\delta<c<1.
+\end{equation}
+This varies strictly for $0<y<b$.
+\end{proof}
+
+\section{Open sets in the wall section}\label{sec:phase}
+
+Launch from the top wall $y=b$ immediately after reflection. Put
+$a=\sqrt s$ and introduce a phase $\phi$ modulo $2\pi$ by
+\begin{equation}\label{eq:launch}
+ \frac{\beta}{4}<a<\frac{\beta}{2},\qquad
+ h=\sin\theta=a\sin\phi,\quad p_x=a\cos\phi,\quad
+ p_y=-\sqrt{1+U^2-s},\quad z=\cos\theta>0.
+\end{equation}
+We use the branch $|\theta|<\pi/2$ about zero. Throughout the motion,
+$|\theta|\le\arcsin a<2a<\beta$; hence the entire trajectory misses
+\eqref{eq:obstacle}. Its only boundary contacts on $N_k$ are the two wall
+endpoints of each flight, where the incidence cosine satisfies
+\begin{equation}\label{eq:incidence}
+ \frac{|p_y|}{\sqrt D}\ge\sqrt{1-\frac{s}{1+U^2}}>0.
+\end{equation}
+
+The phase is not a uniform time angle. Indeed \eqref{eq:system} gives
+$dh/d\tau=zp_x/(kF(z))$ and $dp_x/d\tau=-zh/(kF(z))$, so even at the
+turns
+\begin{equation}\label{eq:omega}
+ \frac{d\phi}{d\tau}=\omega(\phi)=\frac{z}{kF(z)},\qquad
+ z=\sqrt{1-a^2\sin^2\phi},\qquad \frac1{2k}<\omega<\frac2k .
+\end{equation}
+Here we used $3/5<F(z)\le1$ and $z>1/2$. The canonical coordinates on
+the wall are $(x,p_x)$, not $(\theta,p_x)$. Since $dx/dh=kF(z)/z$,
+\begin{equation}\label{eq:jacobian}
+ \left|\frac{\partial(h,p_x)}{\partial(s,\phi)}\right|=\frac12,
+ \qquad
+ \left|\frac{\partial(x,p_x)}{\partial(s,\phi)}\right|
+ =\frac{kF(z)}{2z}>\frac{3k}{10}.
+\end{equation}
+Every open coordinate rectangle below therefore has area at least
+$(3k/10)\,\Delta s\,\Delta\phi$ before projection. For a cover or a free
+finite quotient we may restrict to an injective section chart; the maps
+are local isometries and preserve this area locally. Both the energy and
+the phase vary.
+
+For later use, the bounds on $X'$ in this well give
+\begin{equation}\label{eq:xbound}
+ \frac35 k a|\sin\phi|\le \frac35 k|\theta|\le |x|
+ \le k|\theta|\le 2ka|\sin\phi|.
+\end{equation}
+Vertical zeros occur at $(j+1/2)J$ for $j\in\Z$, taking $\tau=0$ at
+launch, since $G$ is even. Moreover,
+\begin{equation}\label{eq:Jbound}
+ J\ge\int_{-U}^{U}\frac{du}{(1+u^2)^{3/2}}
+    =\frac{2U}{\sqrt{1+U^2}}>\frac32 .
+\end{equation}
+In $|y|\le\rho$, where $\rho=\beta/256$, the time differs from the
+corresponding vertical zero by at most $2\rho$, since
+$|p_y|\ge\sqrt{1-s}>1/2$.
+
+\subsection{Even periods at least four}
+If $q=2k\ge4$, take $M_q=N_k$. All phases in \eqref{eq:launch} work.
+By Lemma~\ref{lem:abel} and the primitive horizontal oval, the first
+horizontal return is at $2kJ$, when the post-impact vertical state also
+returns. This proves least period $2k$ on the open annulus
+\eqref{eq:launch}.
+
+\subsection{Odd periods}
+Let $q=k\ge3$ be odd. The isometry
+$S(x,y)=(-x,-y)$ acts by $(\theta,u)\mapsto(-\theta,-u)$; it preserves
+\eqref{eq:obstacle} because the centered horizontal coordinate changes
+sign. The potential fixed point $(\theta,u)=(\pi,0)$ has already been
+removed. Excise also the open coordinate disk
+\begin{equation}\label{eq:oddhole}
+ x^2+y^2<\rho^2,\qquad \rho=\frac{\beta}{256}.
+\end{equation}
+It lies in the interior of the retained strip since
+$X(\beta)\ge(3/5)k\beta$ and $b>Y(1)\ge\pi/4$. The new circle is
+analytic and $S$ acts antipodally on it. The remaining surface is compact
+and connected, and $S$ is free, including on the boundary. Its quotient
+$M_q$ is orientable since $S$ preserves orientation. Indeed, each point
+has a disk or boundary half-disk chart disjoint from its translate, so the
+quotient has an analytic metric and analytic boundary.
+
+Restrict the launch phase to $|\phi_0|<\beta$. By \eqref{eq:omega} the
+launch time is within $2k\beta=1/4$ of a horizontal zero $x=0$. Such
+zeros are spaced by $kJ$, an integer multiple of $J$. Therefore whenever
+$|y|\le\rho$, the time is at distance at least
+\[
+ J/2-1/4-2\rho>3/8
+\]
+from every horizontal zero. Integrating the lower bound in
+\eqref{eq:omega} to the adjacent zeros gives
+$\dist(\phi,\pi\Z)>3/(16k)$. Since $\sin t\ge t/2$ on $[0,\pi/2]$,
+\eqref{eq:xbound} yields
+\begin{equation}\label{eq:oddmargin}
+ |x|\ge \tfrac35 k a|\sin\phi|>\frac{9\beta}{640}>\rho.
+\end{equation}
+Thus the whole open rectangle avoids the closed disk.
+
+After $k$ flights the horizontal state is its negative. Since $k$ is odd,
+the same is true of $(y,p_y)$ just after reflection. Hence $B^k=S_*$ on
+this family upstairs, where the subscript denotes the induced action on
+unit covectors. A quotient return requires either the initial state or its
+$S_*$-image upstairs. The first positive horizontal times for these two
+possibilities are $2kJ$ and $kJ$, respectively. The least period downstairs
+is therefore $k$, including $k=3$.
+
+\section{Period two and the change of sheet}\label{sec:two}
+
+Take $k=2$. On $N_2$ the isometry $R(x,y)=(-x,y)$ reverses $x,p_x$
+alone. The half-oscillation now takes two flights, so on the launch
+annulus $B^2=R_*$. The direct quotient by $R$ would have a mirror along
+$x=0$. We construct a cover on which the relevant lift of $R$ is free.
+
+\subsection{The two slits}
+Put $d_*=\beta/10$ and keep $\rho=\beta/256$. Remove the two open disks
+\[
+ (x-\sigma d_*)^2+y^2<\rho^2,\qquad \sigma\in\{-1,1\}.
+\]
+They have disjoint closures in the interior since $\rho<d_*$ and
+$d_*+\rho<X(\beta)$. Denote the result by $N^\circ$. Mark the slits
+\begin{equation}\label{eq:slits}
+ C_\sigma=\{x=\sigma d_*,\ \rho\le y\le b\}
+\end{equation}
+from the north pole of each new boundary circle to the top wall. They are
+not reflecting boundaries. We first determine which slits a trajectory
+crosses, counting flights from the top section.
+
+\begin{lemma}\label{lem:parity}
+For every launch in \eqref{eq:launch} with $|\phi_0-\pi/4|<1/128$, the
+first two flights miss both closed disks. The first flight meets no slit.
+The second meets only $C_{-}$, once, transversely and in its interior.
+\end{lemma}
+
+\begin{proof}
+Since $a<1/32$, $z\ge1-1/1024$ and, by \eqref{eq:Fprime},
+$F(1)\le F(z)\le F(1)+1/1024$. Thus
+\[
+ \frac{\max\omega}{\min\omega}
+ \le\frac{1+5/(3\cdot1024)}{1-1/1024}<1+\frac1{300}.
+\]
+In $2J$ the phase increases by $\pi$; the mean speed is
+$\bar\omega=\pi/(2J)$. The ratio bound gives
+$|\omega-\bar\omega|\le\bar\omega/300$. For $0\le\tau\le2J$ we obtain
+\begin{equation}\label{eq:window}
+ \left|\phi(\tau)-\left(\frac\pi4+\frac{\pi\tau}{2J}\right)\right|
+ \le\frac1{128}+\frac\pi{300}<\frac1{50}.
+\end{equation}
+In particular, the successive wall positions at times $0,J,2J$ have
+signs $+,+,-$ and absolute values $>3\beta/20$: at these times
+$|\sin\phi|>1/2$ and \eqref{eq:xbound} applies.
+
+When $|y|\le\rho$, the time is within $2\rho$ of $J/2$ on the first
+flight or $3J/2$ on the second. Since $\omega<1$ and
+$1/50+2\rho<1/40$, the phase is within $1/40$ of $\pi/2$ on the first
+flight and of $\pi$ on the second. Consequently in this band
+\begin{equation}\label{eq:twomargin}
+ \begin{array}{ll}
+ \text{first flight:}& x>3\beta/20,\\[2pt]
+ \text{second flight:}& |x|\le 2|\theta|\le 4a/40<\beta/20 .
+ \end{array}
+\end{equation}
+The horizontal distance to either center is therefore $>\beta/20>\rho$
+in both cases. Outside the band the height alone excludes the disks.
+
+Throughout the upper half of the first flight, \eqref{eq:window} gives
+$\sin\phi>1/2$, so $x>3\beta/20$. Neither lower half-flight can meet a
+slit. On the second flight, from $y=\rho$ up to the wall, $x$ starts in
+$(-\beta/20,\beta/20)$ and ends below $-3\beta/20$. The phase stays in
+$(\pi/2,3\pi/2)$ by \eqref{eq:window} and monotonicity. Hence
+$dx/d\tau=p_x<0$ throughout this last part. This gives exactly one
+crossing, at $x=-d_*$, with $\rho<y<b$ and nonzero transverse speed.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+  flight/.style={line width=1.05pt,postaction={decorate},
+  decoration={markings,mark=at position 0.28 with {\arrow{Stealth[length=2.6mm]}},
+    mark=at position 0.81 with {\arrow{Stealth[length=2.6mm]}}}}]
+  \draw[semithick] (-5,1.65) -- (5,1.65) node[right] {$y=b$};
+  \draw[semithick] (-5,-1.65) -- (5,-1.65) node[right] {$y=-b$};
+  \draw[gray,densely dotted] (-5,0) -- (5,0) node[right,black] {$y=0$};
+  \draw[thick,dashed] (-1.12,0.13) -- (-1.12,1.65) node[above] {$C_-$};
+  \draw[thick,dashed] (1.12,0.13) -- (1.12,1.65) node[above] {$C_+$};
+  \draw[fill=white,semithick] (-1.12,0) circle (0.13);
+  \draw[fill=white,semithick] (1.12,0) circle (0.13);
+  \node[below left] at (-1.25,0) {$-d_*$};
+  \node[below right] at (1.25,0) {$d_*$};
+  \draw[flight] (3,1.65) .. controls (4.65,0.55) and (4.65,-0.55) .. (3,-1.65);
+  \draw[flight] (3,-1.65) .. controls (1.35,-0.55) and (-1.35,0.55) .. (-3,1.65);
+  \fill (3,1.65) circle (1.6pt) node[above] {$\tau=0$};
+  \fill (3,-1.65) circle (1.6pt) node[below] {$\tau=J$};
+  \fill (-3,1.65) circle (1.6pt) node[above] {$\tau=2J$};
+\end{tikzpicture}
+\caption{Two flights of the centered trajectory from the top wall
+(schematic). Only the ascent crosses a slit, the one at $-d_*$.}
+\label{fig:slits}
+\end{figure}
+
+For the centered trajectory in Figure~\ref{fig:slits}, start in the
+interior at $x=y=0$ with both momenta positive. The phase starts at zero
+and reaches the top wall after $J/2$ within $\pi/1200$ of $\pi/4$, by the
+same mean-speed estimate. This places the top launch inside the stated
+window. Measured instead from the interior start, $x$ increases up to
+time $J$ and decreases back to zero at $2J$ by symmetry of the well;
+$y$ is positive on $(0,J)$ and negative on $(J,2J)$. These two graphs
+over $x$ enclose the positive disk by \eqref{eq:twomargin} and disk
+avoidance. Reflection gives the opposite lobe. It is the top-to-top
+itinerary of Lemma~\ref{lem:parity} that determines the sheet change.
+
+\subsection{Covering charts and the free lift}
+Cut two copies of $N^\circ$, labelled $i\in\Z/2\Z$, along both slits.
+At each cut glue the left bank on sheet $i$ to the right bank on sheet
+$1-i$ by identical base coordinates. This gives a two-sheeted covering
+$\widehat N\to N^\circ$, including at the slit endpoints, as follows.
+
+At an interior point of $C_\sigma$ put $\xi=x-\sigma d_*$. In a small
+coordinate disk, the half with $\xi\le0$ on sheet $i$ and the half with
+$\xi\ge0$ on sheet $1-i$ form a full disk for each $i$. At an endpoint
+use the same $\xi$ and the inward boundary coordinate
+\[
+ \eta=\begin{cases}
+   b-y &\text{at the top wall},\\
+   y-\sqrt{\rho^2-\xi^2} &\text{at the disk}.
+ \end{cases}
+\]
+These are analytic coordinates with nonsingular Jacobian. In a small
+half-disk $\eta\ge0$ the cut is $\xi=0$; the same pairing of the two
+quarters reconstitutes two boundary half-disks. There are neither corners
+nor branch points. These projection charts pull back the analytic metric
+and orientation. A loop close to one disk boundary crosses just its own
+slit once, so the cover is connected.
+
+The map $R$ interchanges the two slits and reverses their banks. Off the
+cuts put
+\begin{equation}\label{eq:lift}
+ \widehat R(x,y,i)=(-x,y,1-i).
+\end{equation}
+The bank pairing and the endpoint charts show that this formula extends
+to an orientation-reversing analytic isometric involution. Only points
+over $x=0$ or $P/2$ could be fixed. All such points are off the slits and
+their sheets are exchanged. Thus $\widehat R$ is free, and
+$M_2=\widehat N/\langle\widehat R\rangle$ is a compact connected analytic
+surface with analytic boundary. It is nonorientable: an orientation would
+pull back to an invariant orientation on the connected cover.
+
+By Lemma~\ref{lem:parity} the two-flight lift changes sheets exactly once.
+It also reverses $(x,p_x)$ and restores $(y,p_y)$ after reflection.
+Consequently its endpoint is precisely $\widehat R_*$ of its starting
+state, not the other lift of $R_*$. The next two flights are the isometric
+image of the first two. On the quotient the orbit closes after two hits;
+one hit cannot suffice since $\widehat R$ preserves height and the walls
+remain distinct. Equation~\eqref{eq:jacobian} proves openness and positive
+area here as in the odd case.
+
+\section{Curvature, aperiodicity and local symmetry}\label{sec:finish}
+
+\subsection{Dependence on the period}
+The additional excisions only restrict the domain, and the covering and
+quotient maps are local isometries. Thus Proposition~\ref{prop:curv}
+applies to every example, and a nontrivial interval of the column in
+\eqref{eq:column} survives in each. Since $k=q/2$ for even $q\ge4$ and
+$k=q$ for odd $q\ge3$, \eqref{eq:uniform} implies \eqref{eq:pinch}.
+The two halves used for odd $q$ and for $q=2$ are related by $S$ and
+$\widehat R$, respectively, justifying \eqref{eq:length} on the quotients.
+
+The order of the curvature error cannot be improved by simply increasing
+$U$ at fixed $k$ in this construction. Indeed \eqref{eq:Fbounds} gives
+$c>\pi^2/(4k^2)$. The origin survives in the even and period-two models,
+and $K(0,0)+1=c$. In the odd model the point $(0,\rho)$ on the new rim
+has $G(\rho)<2$ since $\rho<Y(1)$. There
+$K+1=\delta+(c-\delta)/G(\rho)^2\ge c/4$. These lower bounds use only
+$U\ge4k$ and concern this family, not other possible tables.
+
+\subsection{Aperiodic trajectories}
+Take $1<s<G(b)$ close enough to $G(b)$ that the upper turning point
+$G(y_s)=s$ satisfies $y_s>b_0$ and lies above the additional disks.
+The motion stays in the top collar, with $p_x$ of fixed nonzero sign.
+Its horizontal traversal time and vertical return time are
+\[
+ T_x(s)=\int_0^P\frac{dx}{\sqrt{s-V(x)}},\qquad
+ T_y(s)=2\int_{y_s}^b\frac{dy}{\sqrt{G(y)-s}}.
+\]
+The coordinate $\int_0^x (s-V(r))^{-1/2}\dd r$ modulo $T_x$ advances by
+$\pm T_y$ at each return to the top. The first integral is analytic
+with a positive finite limit at $G(b)$. In the second, $G(y)=s+w^2$
+gives
+\[
+ T_y(s)=4\int_0^{\sqrt{G(b)-s}}
+       \frac{dw}{G'\bigl(G^{-1}(s+w^2)\bigr)},
+\]
+using the increasing branch. Since $G'(b)>0$, this is analytic on the
+open interval and tends to zero. Thus $T_y/T_x$ is positive and
+nonconstant there. Each rational level is discrete, so all but countably
+many $s$ in this interval give irrational rotations. Since
+$\partial s/\partial p_x=2p_x\ne0$, these aperiodic states have positive
+section area. A periodic lift would project to a periodic state, and
+periodicity in either involution quotient implies periodicity upstairs
+after at most twice the number of hits. Slits do not interrupt the motion.
+This proves the assertion for every $M_q$.
+
+\subsection{No local Killing fields}
+It suffices to work on the original connected table $N_k$. A nonzero
+Killing field would preserve both $K$ and $|\nabla K|_g^2$, so on the
+open set where the field does not vanish we would have
+\begin{equation}\label{eq:wedge}
+ dK\wedge d|\nabla K|_g^2=0.
+\end{equation}
+We compute this analytic two-form near the origin before any further
+excisions. Set $m_0=1+F'(1)/F(1)$. Inverting
+$X(\theta)=k(F(1)\theta-F'(1)\theta^3/6+O(\theta^5))$ gives
+\[
+ V(x)=cx^2+\tfrac13(m_0-2)c^2x^4+O(x^6).
+\]
+Substitution at $y=0$ in \eqref{eq:curvature}, together with
+\eqref{eq:column} and evenness in both variables, yields
+\begin{align*}
+ K(x,y)&=-1+c+A_1x^2+A_2y^2+O((x^2+y^2)^2),\\
+ A_1&=2c(cm_0-1),\qquad A_2=-2(c-\delta).
+\end{align*}
+To separate the coefficients, differentiate \eqref{eq:integralF} at one.
+Writing $d\nu=du/\sqrt{1+\lambda u^2}$ gives
+\[
+ m_0=\frac{\displaystyle\int_0^U\frac{2u^2}{(1+u^2)^2}\dd\nu}
+          {\displaystyle\int_0^U\frac{1}{1+u^2}\dd\nu}.
+\]
+The numerator is at least
+$\int_0^U2u^2(1+u^2)^{-5/2}\dd u=\tfrac23(U/\sqrt{1+U^2})^3>1/2$.
+The denominator equals $U\arctan(1/U)<1$, and $F'(1)<0$ gives
+$m_0<1$. Thus $1/2<m_0<1$ and
+\[
+ c^2m_0>\frac{1}{2k^4}>\delta,\qquad A_2-A_1=2(\delta-c^2m_0)\ne0.
+\]
+Both $A_i$ are nonzero. Since $D=1+O(x^2+y^2)$, the leading term of
+the left side of \eqref{eq:wedge} is
+\[
+ 16 A_1 A_2(A_2-A_1)xy\,dx\wedge dy .
+\]
+Analytic uniqueness on the connected interior of $N_k$ now rules out
+\eqref{eq:wedge} on any nonempty open set, even one disjoint from the
+origin. The obstruction is local and passes through the covering and
+quotient charts. This completes the proof of Theorem~\ref{thm:main}.
+\hfill$\square$
+
+\section{The orientable obstruction at period two}
+
+The change of orientation in Section~\ref{sec:two} is necessary. The sign
+in the following argument concerns the transverse displacement at a hit,
+not the curvature of the reflecting boundary.
+
+\begin{proposition}\label{prop:two}
+On an orientable smooth billiard surface, suppose each free segment of
+every regular two-periodic ray has no point conjugate to its starting
+point, including at the endpoint. Then $\mu(\mathcal P_2)=0$. In
+particular this holds if $K\le0$.
+\end{proposition}
+
+\begin{proof}
+Fix an orientation, and let $Q$ be rotation by $\pi/2$. Use boundary
+arclength $r$ with unit tangent $T$ such that $QT$ is the inward normal
+$n$. The post-impact velocity is $v=pT+\nu n$, $\nu=\sqrt{1-p^2}$.
+Varying $p$ at fixed $r$ gives $\partial_p v=-Qv/\nu$.
+
+Along a flight of length $l$ let $f$ solve
+$f''+K(\gamma(t))f=0$, $f(0)=0$, $f'(0)=1$. The normal component of
+the geodesic variation in the parallel frame $Q\dot\gamma$ is
+$-f(t)/\nu$: differentiating the geodesic equation gives
+$\nabla_t^2 J+\mathcal R(J,\dot\gamma)\dot\gamma=0$ for the variation
+field $J$, whose normal equation on a surface is the stated scalar one.
+The hypothesis gives $f(l)>0$ since $f$ starts positive and cannot vanish
+again. For $K\le0$ this follows directly from $f''\ge0$ while $f\ge0$.
+
+Let $(r_1,p_1)$ be the next section state, $\nu_1=\sqrt{1-p_1^2}$.
+The incoming velocity is $v^-=p_1T_1-\nu_1 n_1$, so
+$\langle Qv^-,T_1\rangle=\nu_1$. Differentiating the arrival point
+at the variable hitting time adds only a multiple of $v^-$, with zero
+normal projection. Hence the upper-right entry of the one-flight
+derivative is
+\[
+ \frac{\partial r_1}{\partial p}=-\frac{f(l)}{\nu\nu_1}<0 .
+\]
+The same sign holds on the second leg in these consistently oriented
+coordinates. Both derivatives have determinant one by
+\eqref{eq:variation}. If $D(B^2)$ were the identity at a fixed state,
+the second derivative matrix would be the inverse of the first and its
+upper-right entry would have the opposite sign. Thus $D(B^2)-I\ne0$
+at each fixed state. Some component of $B^2-\mathrm{id}$ in local
+coordinates has nonzero differential there, so the fixed set lies locally
+in a smooth curve. A countable cover proves the assertion.
+\end{proof}
+
+\paragraph{Author contributions and use of AI.} Qian Peng and Peiwei Wu conceived the project, designed the research strategy, and supervised the verification and manuscript preparation. Large language models (Antigravity) were used as research assistants for proof exploration, computational verification scripts, and LaTeX drafting; all mathematical arguments and final claims were reviewed and verified by the authors.
+
+\begin{thebibliography}{9}
+\bibitem{BKNZ}
+V.~Blumen, K.~Y.~Kim, J.~Nance and V.~Zharnitsky,
+\emph{Three-period orbits in billiards on the surfaces of constant curvature},
+\href{https://doi.org/10.1093/imrn/rnr228}{Int. Math. Res. Not. IMRN
+\textbf{2012}, no.~21, 5014--5024}.
+
+\bibitem{Ivrii}
+V.~Ya.~Ivrii, \emph{Second term of the spectral asymptotic expansion of
+the Laplace--Beltrami operator on manifolds with boundary},
+\href{https://doi.org/10.1007/BF01086550}{Funct. Anal. Appl.
+\textbf{14} (1980), no.~2, 98--106}.
+
+\bibitem{PT}
+G.~Popov and P.~Topalov, \emph{Liouville billiard tables and an inverse
+spectral result}, \href{https://doi.org/10.1017/S0143385702001190}{Ergodic
+Theory Dynam. Systems \textbf{23} (2003), no.~1, 225--248}.
+\end{thebibliography}
+\end{document}
